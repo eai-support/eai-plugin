@@ -15,9 +15,15 @@ Use this skill when the person describes client work, an EAI platform task, or E
 
 A create, update, upload, deploy, or delete waits for a yes. A read does not. The connector returns data and action results. It does not return a new method.
 
-There is one EAI connector per region, and workspace data stays in its region. Use `eai-australasia` for EAI Australasia workspaces, `eai-americas` for EAI Americas and `eai-europe` for EAI Europe. If a connector says a workspace is in another region, use that region's connector.
+Connect the EAI server and sign in. In Codex, the person signs in with `codex mcp login eai` in a terminal. EAI uses the home region assigned to your company.
 
-Try `eai-australasia` first, as the EAI CLI does, unless the workspace's region is already known. The connector's own answer names the region and its connector. When a connector asks for sign-in, or its tools are missing, ask the person to run `codex mcp login <connector name>` in a terminal, then retry. Each regional connector has its own sign-in.
+List the tools on this connection. To act in a child workspace, list your workspaces, select its exact name, then check the current workspace.
+
+For a change, keep the same operation_id across approval and retries. If the result is unconfirmed, read the workspace and reconcile the operation before starting another. A client that cannot show the approval form offers reads.
+
+For file upload, obtain consent to display the short-lived upload address. PUT the selected bytes with the required headers, then call eai_data_upload_complete with the receipt and SHA-256. Report completion only after the checksum is verified.
+
+App delivery needs a customer repository and the EAI CLI. On an authorised create, use eai_create_app to register the app, then scaffold with eai create and --app-key for that same registration. Run eai template check --format json in the repository. For deployment, confirm the owning workspace, target, source, revision and environment with the person. Run eai deploy app in that repository and keep its operation ID. Use eai_deploy_check for platform status and eai deploy doctor for runtime readiness. A browser without repository access must hand the repository steps to a connected coding session.
 
 ## Plugin paths
 

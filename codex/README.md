@@ -1,6 +1,6 @@
 # Enterprise AI for OpenAI Codex
 
-Version 0.7.1. This folder is a Codex marketplace with one plugin, `eai`. It holds 18 skills that Codex can choose, the method and stage files they open, and the three EAI connectors.
+Version 0.7.1. This folder is a Codex marketplace with one plugin, `eai`. It holds 18 skills that Codex can choose, the method and stage files they open, and the EAI connector.
 
 ## Install
 
@@ -18,25 +18,13 @@ Start a new Codex session. Type `$` to see the skills, or ask in plain words, fo
 
 ## Sign in to EAI (only for workspace data)
 
-The methods and the first app screens need no sign-in. To read or change an EAI workspace, sign in to the connector for your region:
+The methods and the first app screens need no sign-in. To read or change an EAI workspace, sign in once. There is one address for every region, `https://mcp.myenterprise.ai/mcp`, and EAI sends you to your company's home region:
 
 ```bash
-codex mcp login eai-australasia
+codex mcp login eai
 ```
 
-```bash
-codex mcp login eai-americas
-```
-
-```bash
-codex mcp login eai-europe
-```
-
-EAI's customer sign-in app for OpenAI accepts these Codex return addresses:
-
-- `http://127.0.0.1/callback/HiZI-JdfzAc_`
-- `http://127.0.0.1/callback/gPiFTB7RR3jV`
-- `http://127.0.0.1/callback/HY7yhtqzMLSe`
+Codex signs in as `https://chatgpt.com/oauth/codex/client.json` and returns to `http://127.0.0.1:53280/callback`. Keep port 53280 free while you sign in.
 
 ## Ask your AI to install it
 
