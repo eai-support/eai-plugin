@@ -1,0 +1,42 @@
+{
+  "name": "eai",
+  "version": "0.7.1",
+  "description": "Enterprise AI consulting methods, the EAI delivery stages, and the EAI workspace connector. Open one method for the client task, run a delivery stage in a repository, then read or change workspace records after sign-in.",
+  "author": {
+    "name": "Enterprise AI",
+    "url": "https://enterpriseaigroup.com"
+  },
+  "homepage": "https://enterpriseaigroup.com",
+  "repository": "https://github.com/eai-support/eai-plugin-mcp",
+  "license": "LicenseRef-EAI-Service",
+  "keywords": [
+    "consulting",
+    "enterprise-ai",
+    "workspace",
+    "methods",
+    "delivery"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Enterprise AI",
+    "shortDescription": "Consulting methods, app delivery and the EAI workspace",
+    "longDescription": "Enterprise AI consulting methods, the EAI delivery stages, and the EAI workspace connector. Open one method for the client task, run a delivery stage in a repository, then read or change workspace records after sign-in.",
+    "developerName": "Enterprise AI",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://enterpriseaigroup.com",
+    "privacyPolicyURL": "https://www.enterpriseaigroup.com/privacy-policy",
+    "termsOfServiceURL": "https://www.enterpriseaigroup.com/terms-of-use",
+    "defaultPrompt": [
+      "Is this project worth the money? Build the business case",
+      "Build the first screens of an app for my team",
+      "Show my EAI workspaces"
+    ],
+    "logo": "./assets/logo.png"
+  }
+}

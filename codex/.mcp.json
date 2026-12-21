@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "eai-australasia": {
+      "url": "https://mcp.au.myenterprise.ai/mcp",
+      "scopes": [
+        "https://mcp.au.myenterprise.ai/mcp/access",
+        "offline_access"
+      ],
+      "oauth": {
+        "client_id": "f9a18eea-0dae-4fd5-a8d5-7a3316abe053"
+      }
+    },
+    "eai-americas": {
+      "url": "https://mcp.ca.myenterprise.ai/mcp",
+      "scopes": [
+        "https://mcp.ca.myenterprise.ai/mcp/access",
+        "offline_access"
+      ],
+      "oauth": {
+        "client_id": "f9a18eea-0dae-4fd5-a8d5-7a3316abe053"
+      }
+    },
+    "eai-europe": {
+      "url": "https://mcp.eu.myenterprise.ai/mcp",
+      "scopes": [
+        "https://mcp.eu.myenterprise.ai/mcp/access",
+        "offline_access"
+      ],
+      "oauth": {
+        "client_id": "f9a18eea-0dae-4fd5-a8d5-7a3316abe053"
+      }
+    }
+  }
+}
