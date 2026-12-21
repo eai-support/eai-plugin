@@ -65,12 +65,8 @@ In Claude Code, ask Claude to start EAI delivery in a repository. Claude opens t
 
 Scripts and templates stay in this plugin. Your repository holds delivery state only: `.specify/specs`, `.specify/memory`, and `.specify/logs`. Claude asks before it creates those folders. It adds runtime entries to `.gitignore`. It offers a short `CLAUDE.md` note and writes it only after a yes. Scaffolding an app, checking a template, and deploying still need the EAI CLI in the repository.
 
-## Regions
+## Connect to EAI
 
-Each EAI region has its own connector and its own sign-in. Claude tries `eai-australasia`, for EAI Australasia, first. In Claude Code, the plugin's one hook, `hooks/eai-region.mjs`, reads the EAI connectors' answers. When a connector says a workspace is in another region, or lists a workspace in another region, the hook tells Claude which connector to use, and it stops a call that the connector would refuse for region. When that connector is not signed in yet, Claude asks you to run `/mcp` and authenticate it. The hook cannot sign in for you. It runs only for the EAI connector tools and at session start, and it reads no other tool. Where hooks do not run, such as chat on claude.ai, Claude follows the connector's own answer.
-
-## Data
-
-The connector address is `https://mcp.au.myenterprise.ai/mcp`, for EAI Australasia workspaces. Americas and Europe workspace data stays in its own region. The plugin also carries the EAI Americas connector at `https://mcp.ca.myenterprise.ai/mcp` and the EAI Europe connector at `https://mcp.eu.myenterprise.ai/mcp`. Each connector names the right one for a workspace in another region. It sends the record type, filter, and record data you ask for to your EAI account through that address, after you sign in. It does not send your Claude sign-in token to the platform, and it does not return workspace identifiers. The plugin's region hook keeps one file in Claude Code's plugin data folder: the names of your EAI workspaces, each one's region, and the workspace selected on each connector. It keeps no token and no workspace data. The EAI account terms govern the workspace data.
+Connect the EAI server and sign in. EAI uses the home region assigned to your company. The connector address is `https://mcp.myenterprise.ai/mcp`.
 
 Read the [privacy policy](https://www.enterpriseaigroup.com/privacy-policy) and [terms of use](https://www.enterpriseaigroup.com/terms-of-use). For help, use the [documentation](https://www.enterpriseaigroup.com/docs/eai) or [support](https://www.enterpriseaigroup.com/support).
