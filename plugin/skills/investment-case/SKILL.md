@@ -1,6 +1,6 @@
 ---
 name: investment-case
-description: "Builds a business case or financial model with a live Excel workbook (.xlsx). Use for ROI, NPV, IRR, payback, unit economics, CAC, LTV, breakeven or sensitivity, even if someone only asks whether a project is worth the money. Do not use to track a live AI pilot."
+description: "Builds a business case or financial model with a live Excel workbook (.xlsx). Use for ROI, NPV, IRR, payback, unit economics, CAC, LTV, breakeven or sensitivity, even if someone only gives the cost to win a customer and what the customer pays, or asks whether a project or business makes money. Do not use to track a live AI pilot."
 ---
 
 # Investment case

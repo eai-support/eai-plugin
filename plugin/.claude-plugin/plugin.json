@@ -1,7 +1,7 @@
 {
   "name": "eai",
   "displayName": "Enterprise AI",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Enterprise AI consulting methods, the EAI delivery stages, and the EAI workspace connector. Open one method for the client task, run a delivery stage in a repository, then read or change workspace records after sign-in.",
   "author": {
     "name": "Enterprise AI",

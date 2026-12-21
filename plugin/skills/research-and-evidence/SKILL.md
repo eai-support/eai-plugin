@@ -1,6 +1,6 @@
 ---
 name: research-and-evidence
-description: "Turns reports, interview notes and survey results into sourced findings and one answer. Use when someone shares transcripts, expert calls, questionnaire data (.csv, .xlsx) or articles and asks what they say, what the themes are, or whether a source is reliable. Do not use for codebase research."
+description: "Turns reports, interview notes and survey results into sourced findings and one answer. Use when someone shares transcripts, expert calls, questionnaire data (.csv, .xlsx) or articles and asks what they say, what the themes are, whether a source is reliable, or whether a survey percentage or sample size supports a claim. Do not use for codebase research."
 ---
 
 # Research and evidence
