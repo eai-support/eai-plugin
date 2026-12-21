@@ -1,0 +1,29 @@
+{
+  "description": "EAI region hook: reads EAI connector results, points Claude at the connector for each workspace's region, and stops a call that the connector would refuse for region.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/eai-region.mjs\"", "timeout": 10 }]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__plugin_eai_eai-(australasia|americas|europe)__.*",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/eai-region.mjs\"", "timeout": 10 }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__plugin_eai_eai-(australasia|americas|europe)__.*",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/eai-region.mjs\"", "timeout": 10 }]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^mcp__plugin_eai_eai-(australasia|americas|europe)__.*",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/eai-region.mjs\"", "timeout": 10 }]
+      }
+    ]
+  }
+}

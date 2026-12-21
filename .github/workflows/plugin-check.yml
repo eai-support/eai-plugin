@@ -1,0 +1,80 @@
+# Runs Anthropic's validate command and a clean install on every push.
+# It signs nobody in and stores no credential.
+
+name: Plugin check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the release connection profile
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { existsSync, readFileSync } from "node:fs";
+          const manifest = "plugin/.mcp.json";
+          const hooks = existsSync("plugin/hooks/hooks.json");
+          if (!existsSync(manifest)) {
+            assert.equal(hooks, false, "A skills-only release cannot install a region hook");
+          } else {
+            const { mcpServers } = JSON.parse(readFileSync(manifest, "utf8"));
+            const servers = Object.entries(mcpServers);
+            if (servers.length === 1) {
+              const [[name, entry]] = servers;
+              assert.equal(name, "eai");
+              assert.equal(entry.type, "http");
+              const url = new URL(entry.url);
+              assert.equal(entry.url, `https://${url.hostname}/mcp`);
+              assert.match(url.hostname, /^(?:test-)?mcp\.myenterprise\.ai$/);
+              // Claude Code signs in on one fixed local port, which the sign-in app registers.
+              assert.deepEqual(Object.keys(entry).sort(), ["oauth", "type", "url"]);
+              assert.deepEqual(entry.oauth, { callbackPort: 53280 });
+              const instructions = readFileSync("plugin/skills/eai/SKILL.md", "utf8");
+              for (const step of ["operation_id", "eai_data_upload_complete", "eai template check", "eai deploy doctor"]) {
+                assert.ok(instructions.includes(step), "Missing common connector workflow: " + step);
+              }
+              assert.equal(hooks, false, "The common address selects the region after sign-in");
+            } else {
+              assert.equal(servers.length, 3);
+              assert.equal(new Set(servers.map(([, entry]) => entry.url)).size, 3);
+              for (const [, entry] of servers) {
+                assert.equal(entry.type, "http");
+                const url = new URL(entry.url);
+                assert.equal(entry.url, `https://${url.hostname}/mcp`);
+                assert.match(url.hostname, /^mcp\.(?:au|ca|eu)\.myenterprise\.ai$/);
+              }
+            }
+          }
+          JS
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Validate the plugin and the marketplace file
+        run: |
+          claude plugin validate ./plugin
+          claude plugin validate .
+      - name: Install the plugin from this marketplace and count what loads
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-settings
+        run: |
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          claude plugin install eai@enterprise-ai
+          claude plugin details eai > "$RUNNER_TEMP/details.txt"
+          head -n 12 "$RUNNER_TEMP/details.txt"
+          # Claude lists a plugin command with the skills, so the two are counted together.
+          skills=$(( $(find plugin/skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l) + $(find plugin/commands -maxdepth 1 -name '*.md' 2>/dev/null | wc -l) ))
+          agents=$(find plugin/agents -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')
+          grep -q "Skills ($skills)" "$RUNNER_TEMP/details.txt"
+          grep -q "Agents ($agents)" "$RUNNER_TEMP/details.txt"
+          if [ ! -f plugin/hooks/hooks.json ]; then grep -q "Hooks (0)" "$RUNNER_TEMP/details.txt"; fi

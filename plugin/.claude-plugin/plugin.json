@@ -1,0 +1,25 @@
+{
+  "name": "eai",
+  "displayName": "Enterprise AI",
+  "version": "0.7.0",
+  "description": "Enterprise AI consulting methods, the EAI delivery stages, and the EAI workspace connector. Open one method for the client task, run a delivery stage in a repository, then read or change workspace records after sign-in.",
+  "author": {
+    "name": "Enterprise AI",
+    "url": "https://enterpriseaigroup.com"
+  },
+  "homepage": "https://enterpriseaigroup.com",
+  "repository": "https://github.com/eai-support/eai-plugin",
+  "license": "LicenseRef-EAI-Service",
+  "keywords": [
+    "consulting",
+    "enterprise-ai",
+    "workspace",
+    "methods",
+    "delivery"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://www.enterpriseaigroup.com/docs/eai",
+  "supportUrl": "https://www.enterpriseaigroup.com/support",
+  "privacyPolicyUrl": "https://www.enterpriseaigroup.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.enterpriseaigroup.com/terms-of-use"
+}

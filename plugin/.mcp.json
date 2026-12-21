@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "eai-australasia": {
+      "type": "http",
+      "url": "https://mcp.au.myenterprise.ai/mcp",
+      "oauth": {
+        "clientId": "bcd782f0-b1f6-468c-a148-102442af90e4",
+        "callbackPort": 53280
+      }
+    },
+    "eai-americas": {
+      "type": "http",
+      "url": "https://mcp.ca.myenterprise.ai/mcp",
+      "oauth": {
+        "clientId": "bcd782f0-b1f6-468c-a148-102442af90e4",
+        "callbackPort": 53280
+      }
+    },
+    "eai-europe": {
+      "type": "http",
+      "url": "https://mcp.eu.myenterprise.ai/mcp",
+      "oauth": {
+        "clientId": "bcd782f0-b1f6-468c-a148-102442af90e4",
+        "callbackPort": 53280
+      }
+    }
+  }
+}
