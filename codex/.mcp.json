@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "eai": {
+      "url": "https://mcp.myenterprise.ai/mcp",
+      "oauth": {
+        "callback_port": 53280
+      }
+    }
+  }
+}
