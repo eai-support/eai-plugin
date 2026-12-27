@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Source validation"
+  short_description: "Rates sources and claims for credibility, recency, method and bias."
 policy:
   allow_implicit_invocation: false

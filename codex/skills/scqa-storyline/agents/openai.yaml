@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Scqa storyline"
+  short_description: "Writes the Situation, Complication, Question, Answer opening of a storyline."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Appendix builder"
+  short_description: "Structures backup material into an appendix with numbering, cross-references and sources."
 policy:
   allow_implicit_invocation: false

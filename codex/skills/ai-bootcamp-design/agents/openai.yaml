@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai bootcamp design"
+  short_description: "Plans a 1 to 5 day AI bootcamp or workshop where staff build a use on their own data, ending in go or no-go."
 policy:
   allow_implicit_invocation: false

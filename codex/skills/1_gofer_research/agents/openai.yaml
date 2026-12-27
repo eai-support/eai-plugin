@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Research"
+  short_description: "Research codebase, CLI integrations, and technology landscape for the target feature."
 policy:
   allow_implicit_invocation: false

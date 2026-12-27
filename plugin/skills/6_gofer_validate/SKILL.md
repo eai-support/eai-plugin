@@ -201,6 +201,7 @@ For EAI app delivery, every UI preview must use the repo runner when it exists.
    - `node ${CLAUDE_PLUGIN_ROOT}/gofer/scripts/node/gofer-ui-preview.mjs --feature-dir {FEATURE_DIR} --command "run.bat dev 3001" --open auto --screenshot --change "<change summary>"`
 8. If the runner is missing in an EAI app template repo, refresh the template before preview work continues.
 9. Check the exact preview page and the current implemented user journey after each change. A running process, open browser, screenshot alone, error page or dry run is not proof that it works. Say ready to view only after those checks pass. Otherwise explain what is unchecked or failing; do not claim readiness. Record fresh browser and test evidence. Local MVP checks cover only implemented behaviour; do not add future auth or deployment gates. Keep showing clearly labelled drafts without adding approval stops.
+10. For a feature with UI, run `node ${CLAUDE_PLUGIN_ROOT}/gofer/scripts/node/eai-ui-deslop-check.mjs --root <app-folder>` and follow `${CLAUDE_PLUGIN_ROOT}/gofer/references/platform/eai-ui-deslop.md`. Record the result in the feature validation report. A finding blocks a ready claim until it is fixed.
 <!-- gofer:app-preview-runner:end -->
 
 ## User Input
@@ -397,7 +398,7 @@ Validation loads all artifacts and spawns 6 agents — context pressure is high.
 
 4. **Determine UI presence**:
    - Read plan.md tech stack
-   - If UI framework present AND Playwright/Cypress tests exist: `HAS_UI = true`
+   - If a UI framework is present OR Playwright/Cypress tests exist: `HAS_UI = true`
    - Otherwise: `HAS_UI = false` → apply point redistribution
 
 **Deployment/Render Scope Detection** (FR-011):

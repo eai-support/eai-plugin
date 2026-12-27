@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Market sizing"
+  short_description: "Estimates TAM, SAM and SOM by top-down and bottom-up triangulation."
 policy:
   allow_implicit_invocation: false

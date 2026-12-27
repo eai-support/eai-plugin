@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Pyramid structure"
+  short_description: "Structures an argument as a Minto pyramid: governing thought, MECE key lines and support."
 policy:
   allow_implicit_invocation: false

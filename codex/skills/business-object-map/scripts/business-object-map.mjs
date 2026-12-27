@@ -29,6 +29,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { readJson, runCli } from "./cli.mjs";
+import { csvTable, overlap } from "./text.mjs";
 
 const counts = ["zero or one", "exactly one", "zero or many", "one or many"];
 const types = ["text", "number", "date", "yes or no", "choice", "file", "link"];
@@ -56,12 +57,10 @@ function distance(a, b) {
   return row[b.length];
 }
 // The share of words two definitions have in common, of all the words either one uses.
-function overlap(a, b) {
+function sameWords(a, b) {
   const first = new Set(stem(a).split(" ").filter((word) => word.length > 2 && !stopWords.has(word)));
   const second = new Set(stem(b).split(" ").filter((word) => word.length > 2 && !stopWords.has(word)));
-  if (first.size < 3 || second.size < 3) return 0;
-  const shared = [...first].filter((word) => second.has(word)).length;
-  return shared / (first.size + second.size - shared);
+  return first.size < 3 || second.size < 3 ? 0 : overlap(first, second, "all");
 }
 
 export function compute(input) {
@@ -134,7 +133,7 @@ export function compute(input) {
       const [a, b] = [objects[i], objects[j]];
       const [first, second] = [stem(a.name), stem(b.name)];
       if (first === second || (Math.min(first.length, second.length) >= 6 && distance(first, second) <= 1)) add("major", `"${a.name}" and "${b.name}" have nearly the same name. If they are one object, keep one. If not, rename them so that no one confuses them.`);
-      else if (a.definition && b.definition && overlap(a.definition, b.definition) >= 0.7) add("major", `"${a.name}" and "${b.name}" have nearly the same definition. If they are one object, keep one name. If not, write what sets them apart.`);
+      else if (a.definition && b.definition && sameWords(a.definition, b.definition) >= 0.7) add("major", `"${a.name}" and "${b.name}" have nearly the same definition. If they are one object, keep one name. If not, write what sets them apart.`);
     }
   }
   const seenPairs = new Set();
@@ -195,10 +194,9 @@ export function mermaid(result) {
   return `${lines.join("\n")}\n`;
 }
 
-const csvCell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 export function table(result) {
   const rows = result.objects.map((object) => [object.name, object.key, object.definition, object.owner, object.source, object.attributes.map((attribute) => `${attribute.name} (${attribute.type}${attribute.required ? ", required" : ""})`).join("; "), object.states.join(" > "), object.relations.join("; ")]);
-  return `${[["Object", "Business key", "Definition", "Owner", "Source today", "Key attributes", "States", "Links"], ...rows].map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
+  return csvTable([["Object", "Business key", "Definition", "Owner", "Source today", "Key attributes", "States", "Links"], ...rows]);
 }
 
 runCli(import.meta.url, "node scripts/business-object-map.mjs <objects.json> [--out <folder>]", (input, out) => {

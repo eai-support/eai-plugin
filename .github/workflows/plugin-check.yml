@@ -1,10 +1,12 @@
-# Runs Anthropic's validate command and a clean install on every push.
+# Runs Anthropic's validate command and a clean install on every pull request and every push to main.
 # It signs nobody in and stores no credential.
 
 name: Plugin check
 
 on:
+  # A branch is tested through its pull request. Testing its pushes too would run every check twice.
   push:
+    branches: [main]
   pull_request:
 
 permissions:

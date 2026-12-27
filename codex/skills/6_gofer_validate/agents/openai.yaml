@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Validate"
+  short_description: "Validate implemented work with evidence-backed scoring, blast-radius analysis, and engineering review."
 policy:
   allow_implicit_invocation: false

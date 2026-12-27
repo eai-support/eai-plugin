@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai opportunity scan"
+  short_description: "Finds and ranks AI uses by value, effort, risk and data readiness."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Plan"
+  short_description: "Create a detailed technical implementation plan with architecture, data model, and contracts."
 policy:
   allow_implicit_invocation: false

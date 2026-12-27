@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Five forces"
+  short_description: "Rates industry attractiveness with Porter's Five Forces and profit-pool implications."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Spec summary"
+  short_description: "Generate a business-friendly summary of feature value and scope."
 policy:
   allow_implicit_invocation: false

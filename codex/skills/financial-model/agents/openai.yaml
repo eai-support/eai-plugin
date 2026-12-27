@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Financial model"
+  short_description: "Designs a driver-based financial model with P&L and cash flow outputs and checks."
 policy:
   allow_implicit_invocation: false

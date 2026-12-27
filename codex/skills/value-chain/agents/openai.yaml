@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Value chain"
+  short_description: "Maps a firm's primary and support activities with cost and value drivers."
 policy:
   allow_implicit_invocation: false

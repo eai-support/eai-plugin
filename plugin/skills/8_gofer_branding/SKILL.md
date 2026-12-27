@@ -221,7 +221,18 @@ materials.
 
 This command updates repo-owned branding guidance and templates. It does not
 change feature scope, acceptance criteria, architecture decisions, or validation
-evidence.
+evidence. It does not style EAI app screens. App screens follow
+`${CLAUDE_PLUGIN_ROOT}/gofer/references/platform/eai-tenant-app-branding.md` and
+`${CLAUDE_PLUGIN_ROOT}/gofer/references/platform/eai-ui-deslop.md`.
+
+Document copy follows the same plain-language rules: sentence case, no filler
+verbs such as empower, leverage, unlock, or seamless, no subtitle that restates
+the heading, no Lorem ipsum, and no emoji as decoration.
+
+If the person asks to add a workspace logo, tell them to upload it in Workspace
+settings, on Workspace Overview, under Branding. This command cannot upload that
+file. A local logo path here is for Gofer documents only. If EAI is not
+connected, still record the local document logo path when the person gives one.
 
 ---
 
@@ -390,6 +401,10 @@ profile:
 - Keep every document's executive summary first.
 
 ### 4. Validate
+
+Check branded document copy against the de-slop copy rules above. Rewrite filler
+verbs, restating subtitles, placeholder text, and emoji decoration before you
+finish.
 
 Run these checks where applicable:
 

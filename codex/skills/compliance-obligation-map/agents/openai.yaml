@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Compliance obligation map"
+  short_description: "Maps the rules a regulated process must meet to obligations, controls, evidence, owners and deadlines."
 policy:
   allow_implicit_invocation: false

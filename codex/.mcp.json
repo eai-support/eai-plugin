@@ -4,6 +4,23 @@
       "url": "https://mcp.myenterprise.ai/mcp",
       "oauth": {
         "callback_port": 53280
+      },
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.myenterprise.ai/oauth/authorize",
+            "tokenUrl": "https://mcp.myenterprise.ai/oauth/token",
+            "registrationUrl": "https://mcp.myenterprise.ai/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://mcp.myenterprise.ai/mcp",
+            "baseScopes": [
+              "https://mcp.myenterprise.ai/mcp/access"
+            ]
+          }
+        }
       }
     }
   }

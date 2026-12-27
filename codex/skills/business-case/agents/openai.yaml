@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Business case"
+  short_description: "Builds an investment case against a base case with NPV, IRR, payback and the funding ask."
 policy:
   allow_implicit_invocation: false

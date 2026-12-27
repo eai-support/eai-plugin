@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Sensitivity analysis"
+  short_description: "Flexes key drivers one or two at a time to rank impact and find where the decision flips."
 policy:
   allow_implicit_invocation: false

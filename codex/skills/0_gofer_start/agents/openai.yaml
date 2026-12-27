@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Start"
+  short_description: "Start Gofer, confirm EAI readiness, and route the delivery pipeline."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Stakeholder comms"
+  short_description: "Generate stakeholder-facing communications: release notes, demo scripts, and change briefs."
 policy:
   allow_implicit_invocation: false

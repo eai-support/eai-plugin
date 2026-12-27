@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Hydrate"
+  short_description: "Reverse-engineer specification from existing code (Hydration)."
 policy:
   allow_implicit_invocation: false

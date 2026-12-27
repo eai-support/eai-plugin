@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Slide copy editor"
+  short_description: "Edits slide body text for brevity, parallel bullets, plain words and consistent numbers."
 policy:
   allow_implicit_invocation: false

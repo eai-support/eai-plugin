@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Swot analysis"
+  short_description: "Consolidates findings into an evidence-based SWOT with strategic implications."
 policy:
   allow_implicit_invocation: false

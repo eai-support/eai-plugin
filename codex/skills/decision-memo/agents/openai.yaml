@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Decision memo"
+  short_description: "Writes a stand-alone memo asking for one decision: options, recommendation, risks and deadline."
 policy:
   allow_implicit_invocation: false

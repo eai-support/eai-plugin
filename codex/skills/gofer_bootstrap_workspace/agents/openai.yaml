@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Bootstrap workspace"
+  short_description: "Create the EAI delivery folders in this repo after a yes."
 policy:
   allow_implicit_invocation: false

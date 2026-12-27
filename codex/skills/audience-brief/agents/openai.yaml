@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Audience brief"
+  short_description: "Profiles the audience for one deliverable: decision needed, beliefs, objections and format."
 policy:
   allow_implicit_invocation: false

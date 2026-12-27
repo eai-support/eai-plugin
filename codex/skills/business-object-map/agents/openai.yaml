@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Business object map"
+  short_description: "Maps the business data model of a process: objects, fields, links, states, actions and access."
 policy:
   allow_implicit_invocation: false

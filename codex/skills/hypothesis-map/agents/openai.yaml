@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Hypothesis map"
+  short_description: "Assigns each issue-tree branch a hypothesis, analysis, data source and priority."
 policy:
   allow_implicit_invocation: false

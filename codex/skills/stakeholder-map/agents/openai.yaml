@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Stakeholder map"
+  short_description: "Maps stakeholders by influence and support, current versus needed stance, and actions."
 policy:
   allow_implicit_invocation: false

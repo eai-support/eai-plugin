@@ -1,6 +1,8 @@
-# Enterprise AI for OpenAI Codex
+# Enterprise AI plugin: OpenAI Codex
 
-Version 0.7.5. This folder is a Codex marketplace with one plugin, `eai`. It holds 18 skills that Codex can choose, the method and stage files they open, and the EAI connector.
+Enterprise AI (EAI) is one product for use across AI services. This package is for OpenAI Codex.
+
+Version 0.7.8. This folder is a Codex marketplace with one plugin, `eai`. It holds 18 skills that Codex can choose, the method and stage files they open, and the EAI connector.
 
 ## Install
 
@@ -30,7 +32,7 @@ Codex signs in as `https://chatgpt.com/oauth/codex/client.json` and returns to `
 
 Paste this into Codex:
 
-> Install the Enterprise AI plugin for Codex from eai-support/eai-plugin. Run `codex plugin marketplace add eai-support/eai-plugin`, then `codex plugin add eai@enterprise-ai`, then `codex plugin list` and `codex mcp list`, and show me the lines for eai. Do not sign in to anything and do not change any other setting.
+> Install the Enterprise AI plugin in Codex from eai-support/eai-plugin. Run `codex plugin marketplace add eai-support/eai-plugin`, then `codex plugin add eai@enterprise-ai`, then `codex plugin list` and `codex mcp list`, and show me the lines for eai. Do not sign in to anything and do not change any other setting.
 
 ## Remove
 

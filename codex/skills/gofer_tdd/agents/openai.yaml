@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Tdd"
+  short_description: "Guide a red-green-refactor loop tied to spec acceptance criteria."
 policy:
   allow_implicit_invocation: false

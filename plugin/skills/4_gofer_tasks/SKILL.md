@@ -602,7 +602,7 @@ Replace the generated title placeholder before you open the issue. An issue desc
 
 `Prevent [risk] for [user or system] by [needed capability]`
 
-Example from Issues2025 #3375: Prevent broken EAI app data links caused by inconsistent Object Type slugs.
+Example: Prevent broken EAI app data links caused by inconsistent Object Type slugs.
 
 Keep the title concise and in business language. Use a prefix such as `CURATE:` only when it helps identify a programme. The prefix should not replace the outcome.
 

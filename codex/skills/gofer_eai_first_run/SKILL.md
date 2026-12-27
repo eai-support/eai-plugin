@@ -1,5 +1,5 @@
 ---
-name: gofer:eai-first-run
+name: gofer-eai-first-run
 description: "Prepare a new machine or repo for the first EAI Gofer app build."
 title: "EAI First Run"
 category: control

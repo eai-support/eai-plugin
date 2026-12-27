@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Strategic options"
+  short_description: "Builds 3 to 5 mutually exclusive strategic alternatives and scores them on weighted criteria."
 policy:
   allow_implicit_invocation: false

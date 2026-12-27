@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Deck quality check"
+  short_description: "Runs a deck's final readiness review: answer, figure tie-out, sources and routed fixes."
 policy:
   allow_implicit_invocation: false

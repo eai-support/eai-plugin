@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Recommendation deck"
+  short_description: "Turns a storyline into a ghost deck: slide-by-slide titles, exhibits and sources, main and appendix."
 policy:
   allow_implicit_invocation: false

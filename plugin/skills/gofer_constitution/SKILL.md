@@ -213,7 +213,7 @@ when updating:
 
 1. **Source-of-truth**: Stage contracts ship in the EAI plugin. Do not copy them into a repository.
 
-2. **Plugin install**: Claude installs and updates this plugin. Do not add repository mirrors of its commands or skills.
+2. **Plugin install**: The AI app installs and updates this plugin. Do not add repository mirrors of its commands or skills.
 
 3. **Team Alignment**: All agents (and humans) follow same guidelines
 4. **Quality Gates**: Automatic validation against principles

@@ -27,6 +27,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { readJson, runCli } from "./cli.mjs";
+import { csvTable } from "./text.mjs";
 import { workbook } from "./xlsx.mjs";
 
 const round = (value, places = 2) => (value === null ? null : Math.round(value * 10 ** places) / 10 ** places);
@@ -231,9 +232,8 @@ export function compute(input) {
   };
 }
 
-const quote = (value) => (/[",\n\r]/.test(String(value)) ? `"${String(value).replace(/"/g, '""')}"` : String(value));
 export function toCsv(result) {
-  return `${[[result.idField, "segment"], ...result.assignments.map((item) => [item.id, item.segment])].map((cells) => cells.map(quote).join(",")).join("\n")}\n`;
+  return csvTable([[result.idField, "segment"], ...result.assignments.map((item) => [item.id, item.segment])], "needed");
 }
 
 export function toWorkbook(result) {

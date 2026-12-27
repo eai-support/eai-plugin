@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Executive summary"
+  short_description: "Condenses a finished deck or report into a one-page, answer-first summary with next steps."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Data storytelling"
+  short_description: "Turns one analysis into a data narrative: big idea, right comparison and plain numbers."
 policy:
   allow_implicit_invocation: false

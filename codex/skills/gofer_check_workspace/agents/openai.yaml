@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Check workspace"
+  short_description: "Check whether this repo has the EAI delivery folders."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Exhibit builder"
+  short_description: "Builds a full exhibit from a chart or table: callouts, units, legend, source and footnotes."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Scenario analysis"
+  short_description: "Builds 3 to 4 consistent future scenarios from key uncertainties, with signposts and impacts."
 policy:
   allow_implicit_invocation: false

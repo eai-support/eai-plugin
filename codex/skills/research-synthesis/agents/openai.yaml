@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Research synthesis"
+  short_description: "Synthesizes desk research such as reports, articles and filings into sourced findings."
 policy:
   allow_implicit_invocation: false

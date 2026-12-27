@@ -1,5 +1,5 @@
 ---
-name: gofer:tdd
+name: gofer-tdd
 description: "Guide a red-green-refactor loop tied to spec acceptance criteria."
 title: 'Gofer TDD'
 category: control

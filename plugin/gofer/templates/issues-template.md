@@ -8,18 +8,18 @@ description: 'GitHub issues template - ready to convert to actual GitHub issues'
 Issues**: [COUNT]
 
 This file contains GitHub-ready issue definitions for each task. Each issue
-follows the Requirements Ticket template from enterpriseaigroup/Issues2025.
+follows the Requirements Ticket template.
 
 ---
 
 ## Issue #1: [Task ID] - [Task Title]
 
 **Labels**: `enhancement`, `phase-1-setup`, `[story-label]` **Assignees**:
-@MikeNowosadko **Title**: Prevent [risk] for [user or system] by [needed capability]
+**Title**: Prevent [risk] for [user or system] by [needed capability]
 
 Replace this placeholder before you open the issue. Read `${CLAUDE_PLUGIN_ROOT}/gofer/references/issue-and-pr-titles.md`.
 
-### Screen described (Mike)
+### Screen described
 
 [Description of the UI/functionality this task creates or modifies. If
 backend-only, describe the API/service behavior.]
@@ -34,7 +34,7 @@ backend-only, describe the API/service behavior.]
 
 **Priority**: [P1/P2/P3] - [Reason for priority level]
 
-### Fields required (Mike)
+### Fields required
 
 | Field        | Type                        | Source                      | Validation         |
 | ------------ | --------------------------- | --------------------------- | ------------------ |
@@ -48,7 +48,7 @@ backend-only, describe the API/service behavior.]
 - [ ] [Specific testable condition 2]
 - [ ] [Specific testable condition 3]
 
-### Data needed (Mike)
+### Data needed
 
 [What data entities, sources, and APIs does this task require?]
 
@@ -62,7 +62,7 @@ backend-only, describe the API/service behavior.]
 
 [If no integrations: "N/A - Standalone implementation"]
 
-### Navigation (Mike)
+### Navigation
 
 [How users reach this functionality, or how this code is accessed]
 
@@ -74,17 +74,17 @@ backend-only, describe the API/service behavior.]
 
 ### Definition of Ready
 
-- [ ] Mock up screen signed off (Mike)
-- [ ] Business Content (Mike)
-- [ ] Screen Understood by Dev team (Mike, Gareth & Team)
-- [ ] Requirements Documented: Data (Mike & Team)
-- [ ] Requirements Documented: Integrations (Mike & Team)
-- [ ] Requirements Documented: Navigation (Mike & Team)
-- [ ] Requirements Documented: Fields (Mike & Team)
-- [ ] Requirements Documented: Blocks (Mike & Team)
+- [ ] Mock up screen signed off
+- [ ] Business Content
+- [ ] Screen Understood by Dev team
+- [ ] Requirements Documented: Data
+- [ ] Requirements Documented: Integrations
+- [ ] Requirements Documented: Navigation
+- [ ] Requirements Documented: Fields
+- [ ] Requirements Documented: Blocks
 - [ ] Dependencies Identified
 - [ ] AC Agreed
-- [ ] Identify if we can re-use components (Doug)
+- [ ] Identify if we can re-use components
 - [ ] Effort is sized and prioritised
 
 ### Definition of Done

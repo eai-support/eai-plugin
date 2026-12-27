@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Zoom out"
+  short_description: "Show how the current feature connects to broader system boundaries."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Vrio analysis"
+  short_description: "Tests resources and capabilities for Value, Rarity, Imitability and Organization."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Competitor benchmark"
+  short_description: "Compares named competitors on KPIs, capabilities, offer and positioning, with gaps."
 policy:
   allow_implicit_invocation: false

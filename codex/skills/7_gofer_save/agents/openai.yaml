@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Save"
+  short_description: "Save session state and create a handoff checkpoint for resumption in a new context."
 policy:
   allow_implicit_invocation: false

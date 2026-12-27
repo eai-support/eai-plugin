@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Action titles"
+  short_description: "Writes full-sentence insight headlines and checks that titles read as the storyline."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Problem framing"
+  short_description: "Turns a vague business ask into one key question with scope, success criteria and constraints."
 policy:
   allow_implicit_invocation: false

@@ -16,6 +16,8 @@ surfaces:
 aliases: [gofer:tasks]
 ---
 
+> This file starts EAI agents. This app has no EAI agents, so open `${EAI_PLUGIN_ROOT}/skills/eai-specialists/SKILL.md` first. It says how to do the work of each `subagent_type`.
+
 > `${EAI_PLUGIN_ROOT}` is the folder two levels above this file: the one that holds `skills/` and `gofer/`. Codex does not fill in that name. Write the folder in full when you open a file or run a command.
 ---
 description: Generate actionable task breakdown from implementation plan
@@ -603,7 +605,7 @@ Replace the generated title placeholder before you open the issue. An issue desc
 
 `Prevent [risk] for [user or system] by [needed capability]`
 
-Example from Issues2025 #3375: Prevent broken EAI app data links caused by inconsistent Object Type slugs.
+Example: Prevent broken EAI app data links caused by inconsistent Object Type slugs.
 
 Keep the title concise and in business language. Use a prefix such as `CURATE:` only when it helps identify a programme. The prefix should not replace the outcome.
 

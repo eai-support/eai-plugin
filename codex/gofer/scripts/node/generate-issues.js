@@ -133,12 +133,12 @@ function generateIssue(issueNumber, task, featureName, featureId) {
   return `## Issue #${issueNumber}: ${taskId} - ${description}
 
 **Labels**: \`${labels.join('`, `')}\`
-**Assignees**: @MikeNowosadko
+**Assignees**: [To be assigned]
 **Title**: Prevent [risk] for [user or system] by [needed capability]
 
 Replace this placeholder before you open the issue. Read gofer/references/issue-and-pr-titles.md.
 
-### Screen described (Mike)
+### Screen described
 
 ${generateScreenDescription(description, filePath)}
 
@@ -152,7 +152,7 @@ ${generateScreenDescription(description, filePath)}
 
 **Priority**: ${determinePriority(phase, storyLabel)} - Part of ${phase}
 
-### Fields required (Mike)
+### Fields required
 
 ${generateFieldsTable(description, filePath)}
 
@@ -160,7 +160,7 @@ ${generateFieldsTable(description, filePath)}
 
 ${acceptanceCriteria}
 
-### Data needed (Mike)
+### Data needed
 
 ${generateDataNeeded(description, filePath)}
 
@@ -168,7 +168,7 @@ ${generateDataNeeded(description, filePath)}
 
 ${generateIntegrations(description, filePath)}
 
-### Navigation (Mike)
+### Navigation
 
 ${generateNavigation(description, filePath)}
 
@@ -178,17 +178,17 @@ ${generateBlocksNeeded(description, filePath)}
 
 ### Definition of Ready
 
-- [ ] Mock up screen signed off (Mike) ${filePath && !isUIFile(filePath) ? '[N/A - Backend/Infrastructure]' : ''}
-- [ ] Business Content (Mike)
-- [ ] Screen Understood by Dev team (Mike, Gareth & Team)
-- [ ] Requirements Documented: Data (Mike & Team)
-- [ ] Requirements Documented: Integrations (Mike & Team)
-- [ ] Requirements Documented: Navigation (Mike & Team)
-- [ ] Requirements Documented: Fields (Mike & Team)
-- [ ] Requirements Documented: Blocks (Mike & Team)
+- [ ] Mock up screen signed off ${filePath && !isUIFile(filePath) ? '[N/A - Backend/Infrastructure]' : ''}
+- [ ] Business Content
+- [ ] Screen Understood by Dev team
+- [ ] Requirements Documented: Data
+- [ ] Requirements Documented: Integrations
+- [ ] Requirements Documented: Navigation
+- [ ] Requirements Documented: Fields
+- [ ] Requirements Documented: Blocks
 - [ ] Dependencies Identified
 - [ ] AC Agreed
-- [ ] Identify if we can re-use components, if not identify design and tech approach and validate (Doug)
+- [ ] Identify if we can re-use components, if not identify design and tech approach and validate
 - [ ] Effort is sized and prioritised
 
 ### Definition of Done
@@ -241,7 +241,7 @@ description: "GitHub issues for ${featureName} - ready to create in GitHub"
 **Total Issues**: ${tasks.length}
 **Generated**: ${new Date().toISOString().split('T')[0]}
 
-This file contains GitHub-ready issue definitions for each task in tasks.md. Each issue follows the Requirements Ticket template from enterpriseaigroup/Issues2025.
+This file contains GitHub-ready issue definitions for each task in tasks.md. Each issue follows the Requirements Ticket template.
 
 ---
 
@@ -279,7 +279,7 @@ ${summaryByPhase}
 ## Notes
 
 - **All issues**: Pre-filled with enterprise Requirements Ticket template
-- **Mike-specific sections**: Review and update before creating issues
+- **business sections**: Review and update before creating issues
 - **Assignees**: Adjust based on actual team assignments
 - **Dependencies**: Link related issues using #issue-number after creation
 - **Sync with tasks.md**: Close issues as tasks are checked off
@@ -297,7 +297,7 @@ ${summaryByPhase}
 
 **Next Steps**:
 1. Review each issue for completeness
-2. Update Mike-specific sections (Screen described, Fields, Data, Navigation)
+2. Update business sections (Screen described, Fields, Data, Navigation)
 3. Confirm assignees and effort estimates
 4. Create issues in GitHub using your preferred method
 5. Link issues back to this document and tasks.md
@@ -312,7 +312,7 @@ function generateScreenDescription(description, filePath) {
   }
 
   if (isUIFile(filePath)) {
-    return `UI component or screen at \`${filePath}\` that ${description.toLowerCase()}.\n\n**Purpose**: [To be filled by Mike]\n**Users**: [To be filled by Mike]\n**Key Interactions**: [To be filled by Mike]`;
+    return `UI component or screen at \`${filePath}\` that ${description.toLowerCase()}.\n\n**Purpose**: [To be filled by the business owner]\n**Users**: [To be filled by the business owner]\n**Key Interactions**: [To be filled by the business owner]`;
   }
 
   if (isAPIFile(filePath)) {
@@ -375,7 +375,7 @@ function generateFieldsTable(description, filePath) {
 | [field-1] | [string/number/boolean] | [source] | [validation rules] |
 | [field-2] | [string/number/boolean] | [source] | [validation rules] |
 
-**Note**: To be filled by Mike based on design specifications`;
+**Note**: To be filled by the business owner based on design specifications`;
 }
 
 function generateAcceptanceCriteria(description, filePath) {
@@ -419,7 +419,7 @@ function generateDataNeeded(description, filePath) {
   }
 
   if (isModelFile(filePath)) {
-    return `**Entities**: Entity defined in \`${filePath}\` with fields [to be specified by Mike]
+    return `**Entities**: Entity defined in \`${filePath}\` with fields [to be specified by the business owner]
 
 **Sources**: [Specify data sources and refresh cadence]
 

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai readiness assessment"
+  short_description: "Scores AI readiness across strategy, data, technology, people, governance and operating model."
 policy:
   allow_implicit_invocation: false
