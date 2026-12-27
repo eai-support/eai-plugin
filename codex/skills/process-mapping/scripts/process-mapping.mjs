@@ -22,6 +22,7 @@
 // It prints the results as JSON. Exit code 1 means the input cannot be read. A "blocker" check means do not present the map.
 import { writeFileSync } from "node:fs";
 import { readJson, runCli } from "./cli.mjs";
+import { csvTable } from "./text.mjs";
 import { workbook } from "./xlsx.mjs";
 
 const types = ["task", "decision", "handoff", "wait"];
@@ -178,13 +179,12 @@ export function mermaid(result) {
   return `${lines.join("\n")}\n`;
 }
 
-const csvCell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 const nextText = (step) => step.next.map((link) => (link.label ? `${link.to} (${link.label})` : link.to)).join("; ");
 // The current-state table. The last three columns are for the author to fill in.
 export function stepTable(result) {
   const head = ["Step", "Action", "Role", "Type", "Next", "Hand-off to", "Touch time", "Wait time", "Error rate", "Adds value (Y/N)", "Pain point"];
   const rows = result.table.map((step) => [step.id, step.name, step.actor, step.type, nextText(step), step.handoffTo.join("; "), step.touch, step.wait, "", "", ""]);
-  return `${[head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
+  return csvTable([head, ...rows]);
 }
 
 export function toWorkbook(result) {

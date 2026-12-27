@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Survey analysis"
+  short_description: "Analyzes survey data: sample checks, weighting, cross-tabs, significance and open-ends."
 policy:
   allow_implicit_invocation: false

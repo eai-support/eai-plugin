@@ -1,5 +1,5 @@
 ---
-name: gofer:vocabulary
+name: gofer-vocabulary
 description: "Extract domain terminology into a canonical feature glossary."
 title: 'Gofer Vocabulary'
 category: control

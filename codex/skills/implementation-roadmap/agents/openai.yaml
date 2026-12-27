@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Implementation roadmap"
+  short_description: "Plans phases, workstreams, milestones, dependencies and quick wins."
 policy:
   allow_implicit_invocation: false

@@ -16,6 +16,8 @@ surfaces:
 aliases: [gofer:hydrate]
 ---
 
+> This file starts EAI agents. This app has no EAI agents, so open `${EAI_PLUGIN_ROOT}/skills/eai-specialists/SKILL.md` first. It says how to do the work of each `subagent_type`.
+
 > `${EAI_PLUGIN_ROOT}` is the folder two levels above this file: the one that holds `skills/` and `gofer/`. Codex does not fill in that name. Write the folder in full when you open a file or run a command.
 ---
 description: Reverse-engineer specification from existing code (Hydration)

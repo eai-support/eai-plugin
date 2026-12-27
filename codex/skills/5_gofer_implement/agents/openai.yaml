@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Implement"
+  short_description: "Execute all tasks from tasks.md phase by phase with feedback loops and engineering review."
 policy:
   allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 ---
-name: gofer:diagnose
+name: gofer-diagnose
 description: "Run a reproduce-minimize-instrument-fix loop for bugs and failing tests."
 title: 'Gofer Diagnose'
 category: control

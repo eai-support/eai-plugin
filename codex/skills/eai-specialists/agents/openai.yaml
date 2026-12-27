@@ -1,0 +1,5 @@
+interface:
+  display_name: "EAI Eai specialists"
+  short_description: "Holds the 42 EAI specialist instructions that a delivery stage names as agents."
+policy:
+  allow_implicit_invocation: false

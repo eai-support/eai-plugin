@@ -18,13 +18,11 @@
 // With --out it writes a Mermaid diagram. Exit code 1 means the outline cannot be read.
 import { writeFileSync } from "node:fs";
 import { runCli } from "./cli.mjs";
+import { parseOutline } from "./outline.mjs";
+import { overlap, sentences, sharedWords, stopWordsWith, tokens, wordSet } from "./text.mjs";
 
-const stopWords = new Set("a an and are as at be because by did do does for from has have how in is it its of on or our so than that the their them these they this to was we were what when where which who why will with would".split(" "));
-const stem = (word) => (word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word);
-const tokens = (text) => text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-const words = (text) => new Set(tokens(text).filter((word) => (word.length > 2 || /\d/.test(word)) && !stopWords.has(word)).map(stem));
-const sharedCount = (a, b) => [...words(a)].filter((word) => words(b).has(word)).length;
-const sentences = (text) => text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/).filter((part) => part.trim()).length;
+const stopWords = stopWordsWith("because its than");
+const words = (text) => wordSet(text, { stopWords, stems: true, shortNumbers: true });
 
 const topicStart = /^(an? |the |our )?(overview|analysis|review|assessment|summary|update|options|findings|recommendations?|background|introduction|context|strategy|approach|key (findings|issues|points|messages)|next steps|results|status|risks?|issues|conclusions?|appendix|implications|considerations|current state|future state|market|financials?|timeline|agenda)\b/i;
 const stepStart = /^(first|second|third|then|next|finally|lastly|step|phase|stage|week|month|year)\b|^(move|close|open|launch|build|buy|sell|hire|cut|raise|lower|reduce|increase|set|start|stop|renegotiate|negotiate|appoint|create|run|pilot|roll|train|merge|exit|enter|invest|fund|approve|agree|sign|switch|migrate|install|introduce|adopt|replace|redesign|review|test|define|publish|recruit|outsource|consolidate|transfer|extend|end|keep|make|give|take|put|add|remove|change|fix|plan|prepare|deliver|complete|implement|establish|select|choose|hold|track|measure|report|assign|contract|price|offer|focus|shift|scale|automate|standardise|centralise|simplify|expand)\b/i;
@@ -38,21 +36,12 @@ export const cannotJudge = [
 ];
 
 export function parse(text) {
-  const lines = text.split(/\r?\n/).map((line) => line.replace(/^[\s>*-]+/, "").trim()).filter(Boolean);
-  let top = null;
-  const nodes = [];
-  for (const line of lines) {
-    const head = line.match(/^(?:governing thought|answer|top)\s*:\s*(.+)$/i);
-    if (head) {
-      top = head[1].trim();
-      continue;
-    }
-    const node = line.match(/^(\d+(?:\.\d+)*)[.)]?\s+(.+)$/);
-    if (node) nodes.push({ id: node[1], text: node[2].trim() });
-  }
-  if (!top) throw new Error('The pyramid needs a first line that starts with "Governing thought:".');
-  if (!nodes.length) throw new Error("The pyramid has no numbered key lines, such as: 1 Leeds handles a claim for 18% less.");
-  return { top, nodes };
+  const { root, nodes } = parseOutline(text, {
+    labels: ["governing thought", "answer", "top"],
+    noRoot: 'The pyramid needs a first line that starts with "Governing thought:".',
+    noNodes: "The pyramid has no numbered key lines, such as: 1 Leeds handles a claim for 18% less.",
+  });
+  return { top: root, nodes };
 }
 
 export function check({ top, nodes }) {
@@ -83,7 +72,7 @@ export function check({ top, nodes }) {
   for (const node of keyLines) {
     const label = isLabel(node.text) || node.text.endsWith("?");
     if (label) add("major", node.id, `"${node.text}" is a label or a question, not a statement. Write the full sentence that this part proves.`);
-    const repeat = sharedCount(node.text, top);
+    const repeat = sharedWords(words(node.text), words(top)).length;
     if (!label && repeat >= 3 && repeat / words(node.text).size >= 0.7) add("major", node.id, "This key line repeats the governing thought. It must give a reason or a step, not the answer again.");
     const support = children.get(node.id) ?? [];
     if (!support.length) add("major", node.id, "This key line has no support under it. Add 2 to 4 points with evidence.");
@@ -98,8 +87,7 @@ export function check({ top, nodes }) {
   }
   for (let i = 0; i < keyLines.length; i += 1) {
     for (let j = i + 1; j < keyLines.length; j += 1) {
-      const least = Math.min(words(keyLines[i].text).size, words(keyLines[j].text).size);
-      if (least && sharedCount(keyLines[i].text, keyLines[j].text) / least >= 0.7) add("major", `${keyLines[i].id} and ${keyLines[j].id}`, "These two key lines use nearly the same words. Check that they do not overlap.");
+      if (overlap(words(keyLines[i].text), words(keyLines[j].text)) >= 0.7) add("major", `${keyLines[i].id} and ${keyLines[j].id}`, "These two key lines use nearly the same words. Check that they do not overlap.");
     }
   }
 

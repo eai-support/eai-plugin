@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai workforce plan"
+  short_description: "Plans how AI changes each role and job: task mix, role profiles, skill gaps and AI training paths."
 policy:
   allow_implicit_invocation: false

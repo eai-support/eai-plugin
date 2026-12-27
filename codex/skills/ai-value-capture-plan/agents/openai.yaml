@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai value capture plan"
+  short_description: "Plans how AI time savings become P&L results: avoided hires, redeployment, growth or cost cuts."
 policy:
   allow_implicit_invocation: false

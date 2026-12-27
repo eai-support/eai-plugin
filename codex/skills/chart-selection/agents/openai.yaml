@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Chart selection"
+  short_description: "Chooses the chart type that best proves one message for the data's shape."
 policy:
   allow_implicit_invocation: false

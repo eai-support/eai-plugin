@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai value tracker"
+  short_description: "Sets an AI use's baseline and attribution before launch, then reports realized ROI."
 policy:
   allow_implicit_invocation: false

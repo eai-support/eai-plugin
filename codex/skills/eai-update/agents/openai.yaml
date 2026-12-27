@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Eai update"
+  short_description: "Update the Enterprise AI plugin in Codex."
 policy:
   allow_implicit_invocation: false

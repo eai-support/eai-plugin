@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Tests"
+  short_description: "Generate comprehensive test suites from four testing perspectives for a target component."
 policy:
   allow_implicit_invocation: false

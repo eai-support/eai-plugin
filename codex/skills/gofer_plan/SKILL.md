@@ -1,5 +1,5 @@
 ---
-name: gofer:plan
+name: gofer-plan
 description: "Toggle plan mode in the active CLI session for the next user prompt; non-pipeline control command."
 title: 'Gofer Plan Mode Toggle'
 category: control

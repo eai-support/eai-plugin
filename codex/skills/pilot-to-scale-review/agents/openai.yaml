@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Pilot to scale review"
+  short_description: "Decides scale, fix or stop for each AI pilot from value, adoption, data, controls and ownership gates."
 policy:
   allow_implicit_invocation: false

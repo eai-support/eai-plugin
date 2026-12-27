@@ -1,5 +1,5 @@
 ---
-name: gofer:zoom-out
+name: gofer-zoom-out
 description: "Show how the current feature connects to broader system boundaries."
 title: 'Gofer Zoom Out'
 category: control

@@ -19,15 +19,12 @@
 // With --out it writes a CSV table. Exit code 1 means the draft cannot be read.
 import { writeFileSync } from "node:fs";
 import { runCli } from "./cli.mjs";
+import { csvTable, overlap, sentences, sharedWords, stopWordsWith, wordSet } from "./text.mjs";
 
 const parts = ["situation", "complication", "question", "answer"];
 const limits = { situation: [2, 40], complication: [2, 50], question: [1, 30], answer: [2, 45] };
-const stopWords = new Set("a an and are as at be because but by can did do does for from has have how in is it its of on or our should so than that the their them these they this to was we were what when where which who why will with would".split(" "));
-const stem = (word) => (word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word);
-const tokens = (text) => text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-const words = (text) => new Set(tokens(text).filter((word) => (word.length > 2 || /\d/.test(word)) && !stopWords.has(word)).map(stem));
-const sharedWords = (a, b) => [...words(a)].filter((word) => words(b).has(word));
-const sentences = (text) => text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/).filter((part) => part.trim()).length;
+const stopWords = stopWordsWith("because but can its should than");
+const words = (text) => wordSet(text, { stopWords, stems: true, shortNumbers: true });
 const disputed = /\b(should|must|ought|need to|needs to|needs|problem|problems|issue|issues|crisis|failing|failed|failure|fails|poor|poorly|bad|badly|weak|wrong|too|unfortunately|sadly|serious|urgent|urgently|inadequate|unacceptable|lacks?|lacking|struggling|struggles?|behind|broken|outdated|inefficient)\b/gi;
 const change = /\d|\b(since|now|new|newly|but|however|until|after|recently|no longer|rose|risen|rising|fell|fallen|falling|grew|grown|growing|lost|won|doubled|halved|tripled|changed|increased|decreased|dropped|slowed|entered|left|launched|announced|will|from next|this year|last year)\b/i;
 const notAnAnswer = /\b(we (have )?(analysed|analyzed|reviewed|assessed|examined|looked at|considered|explored|studied|identified)|will (present|explore|discuss|outline|review|assess|share)|this (deck|paper|document|report|memo|presentation) |(three|four|five|several|a number of|various|some) options|options (include|are)|further (work|analysis|study)|it depends|to be (confirmed|decided|determined)|findings|next steps)\b/i;
@@ -76,19 +73,19 @@ export function check({ parts: found }) {
   }
   if (complication) {
     if (!change.test(complication)) add("minor", "complication", "The complication states no change: it has no figure, no date and no word such as \"since\" or \"now\". Say what changed, when and by how much.");
-    if (situation && sharedWords(complication, situation).length / Math.min(words(complication).size, words(situation).size || 1) >= 0.7) add("major", "complication", "The complication repeats the situation in nearly the same words. It must say what changed.");
+    if (situation && overlap(words(complication), words(situation)) >= 0.7) add("major", "complication", "The complication repeats the situation in nearly the same words. It must say what changed.");
   }
   if (question) {
     const marks = (question.match(/\?/g) ?? []).length;
     if (!question.endsWith("?")) add("major", "question", "The question does not end with a question mark. Write it as one question.");
     if (marks > 1) add("major", "question", `The question holds ${marks} questions. Keep the one the answer resolves.`);
-    if (complication && !sharedWords(question, complication).length) add("major", "question", "The question shares no words with the complication. Check that it is the question the complication raises.");
+    if (complication && !sharedWords(words(question), words(complication)).length) add("major", "question", "The question shares no words with the complication. Check that it is the question the complication raises.");
   }
   if (answer) {
     if (answer.endsWith("?")) add("major", "answer", "The answer is a question. State the answer.");
     const dodge = answer.match(notAnAnswer);
     if (dodge) add("major", "answer", `The answer describes the work, not the answer: "${dodge[0].trim()}". State what to do or what is true.`);
-    if (question && !sharedWords(answer, question).length) add("major", "answer", "The answer shares no words with the question. Check that it answers that question, in the question's terms.");
+    if (question && !sharedWords(words(answer), words(question)).length) add("major", "answer", "The answer shares no words with the question. Check that it answers that question, in the question's terms.");
   }
   let total = 0;
   const table = parts.map((part) => {
@@ -112,9 +109,8 @@ export function check({ parts: found }) {
   };
 }
 
-const csvCell = (value) => `"${String(value).replace(/"/g, '""')}"`;
 const title = (part) => part[0].toUpperCase() + part.slice(1);
-export const storylineTable = (result) => `${[["Part", "Text", "Sentences", "Words", "Limit", "Findings"], ...result.parts.map((row) => [title(row.part), row.text, row.sentences, row.words, row.limit, result.findings.filter((finding) => finding.part === row.part).map((finding) => `${finding.level}: ${finding.message}`).join(" ")]), ...result.findings.filter((finding) => !parts.includes(finding.part)).map((finding) => [title(finding.part), "", "", "", "", `${finding.level}: ${finding.message}`])].map((line) => line.map(csvCell).join(",")).join("\n")}\n`;
+export const storylineTable = (result) => csvTable([["Part", "Text", "Sentences", "Words", "Limit", "Findings"], ...result.parts.map((row) => [title(row.part), row.text, row.sentences, row.words, row.limit, result.findings.filter((finding) => finding.part === row.part).map((finding) => `${finding.level}: ${finding.message}`).join(" ")]), ...result.findings.filter((finding) => !parts.includes(finding.part)).map((finding) => [title(finding.part), "", "", "", "", `${finding.level}: ${finding.message}`])]);
 
 runCli(import.meta.url, "node scripts/scqa-storyline.mjs <draft.md> [--out <storyline.csv>]", (text, out) => {
   const result = check(parse(text));

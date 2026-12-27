@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Operating model"
+  short_description: "Designs a target operating model: structure, processes, people, governance and technology."
 policy:
   allow_implicit_invocation: false

@@ -16,6 +16,8 @@ surfaces:
 aliases: [gofer:constitution]
 ---
 
+> This file starts EAI agents. This app has no EAI agents, so open `${EAI_PLUGIN_ROOT}/skills/eai-specialists/SKILL.md` first. It says how to do the work of each `subagent_type`.
+
 > `${EAI_PLUGIN_ROOT}` is the folder two levels above this file: the one that holds `skills/` and `gofer/`. Codex does not fill in that name. Write the folder in full when you open a file or run a command.
 ---
 description:
@@ -214,7 +216,7 @@ when updating:
 
 1. **Source-of-truth**: Stage contracts ship in the EAI plugin. Do not copy them into a repository.
 
-2. **Plugin install**: Claude installs and updates this plugin. Do not add repository mirrors of its commands or skills.
+2. **Plugin install**: The AI app installs and updates this plugin. Do not add repository mirrors of its commands or skills.
 
 3. **Team Alignment**: All agents (and humans) follow same guidelines
 4. **Quality Gates**: Automatic validation against principles

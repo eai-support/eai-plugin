@@ -13,35 +13,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { runCli } from "./cli.mjs";
+import { parseOutline } from "./outline.mjs";
+import { csvTable, overlap, wordSet } from "./text.mjs";
 
-const stopWords = new Set("a an and are as at be by did do does for from has have how in is it of on or our so that the their them these they this to was we were what when where which who why will with would".split(" "));
-const words = (text) => new Set(text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((word) => word.length > 2 && !stopWords.has(word)));
-function overlap(a, b) {
-  const first = words(a);
-  const second = words(b);
-  if (!first.size || !second.size) return 0;
-  let shared = 0;
-  for (const word of first) if (second.has(word)) shared += 1;
-  return shared / Math.min(first.size, second.size);
-}
-
-export function parse(text) {
-  const lines = text.split(/\r?\n/).map((line) => line.replace(/^[\s>*-]+/, "").trim()).filter(Boolean);
-  let root = null;
-  const nodes = [];
-  for (const line of lines) {
-    const key = line.match(/^(?:key question|root)\s*:\s*(.+)$/i);
-    if (key) {
-      root = key[1].trim();
-      continue;
-    }
-    const node = line.match(/^(\d+(?:\.\d+)*)[.)]?\s+(.+)$/);
-    if (node) nodes.push({ id: node[1], text: node[2].trim() });
-  }
-  if (!root) throw new Error('The outline needs a first line that starts with "Key question:".');
-  if (!nodes.length) throw new Error("The outline has no numbered nodes, such as: 1.1 Did usage fall before renewal?");
-  return { root, nodes };
-}
+export const parse = (text) => parseOutline(text, {
+  labels: ["key question", "root"],
+  noRoot: 'The outline needs a first line that starts with "Key question:".',
+  noNodes: "The outline has no numbered nodes, such as: 1.1 Did usage fall before renewal?",
+});
 
 export function check({ root, nodes }) {
   const findings = [];
@@ -72,7 +51,7 @@ export function check({ root, nodes }) {
     if (numbers.some((number, index) => number !== index + 1)) add("minor", label, "Its branches are not numbered 1, 2, 3 in order.");
     for (let i = 0; i < list.length; i += 1) {
       for (let j = i + 1; j < list.length; j += 1) {
-        if (overlap(list[i].text, list[j].text) >= 0.7) add("major", `${list[i].id} and ${list[j].id}`, "These two branches use nearly the same words. Check that they do not overlap.");
+        if (overlap(wordSet(list[i].text), wordSet(list[j].text)) >= 0.7) add("major", `${list[i].id} and ${list[j].id}`, "These two branches use nearly the same words. Check that they do not overlap.");
       }
     }
   }
@@ -107,8 +86,7 @@ export function mermaid(result) {
   return `${lines.join("\n")}\n`;
 }
 
-const csvCell = (text) => `"${String(text).replace(/"/g, '""')}"`;
-export const leafTable = (result) => `${["Leaf", "Leaf question", "Why it matters", "Data needed"].map(csvCell).join(",")}\n${result.leaves.map((leaf) => [leaf.id, leaf.question, "", ""].map(csvCell).join(",")).join("\n")}\n`;
+export const leafTable = (result) => csvTable([["Leaf", "Leaf question", "Why it matters", "Data needed"], ...result.leaves.map((leaf) => [leaf.id, leaf.question, "", ""])]);
 
 runCli(import.meta.url, "node scripts/issue-tree.mjs <tree.md> [--out <folder>]", (text, out) => {
   const result = check(parse(text));

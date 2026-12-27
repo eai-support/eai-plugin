@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai governance controls"
+  short_description: "Sets up AI governance: risk tiers, human oversight levels and lifecycle controls with owners and evidence."
 policy:
   allow_implicit_invocation: false

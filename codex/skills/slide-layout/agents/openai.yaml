@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Slide layout"
+  short_description: "Picks the layout pattern, grid, hierarchy and reading order for one slide."
 policy:
   allow_implicit_invocation: false

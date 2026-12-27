@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Personality"
+  short_description: "Set the assistant personality for this Gofer session: friendly, pragmatic, or none (default)."
 policy:
   allow_implicit_invocation: false

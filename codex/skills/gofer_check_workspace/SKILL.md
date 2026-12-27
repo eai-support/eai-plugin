@@ -1,5 +1,5 @@
 ---
-name: gofer:check-workspace
+name: gofer-check-workspace
 description: "Check whether this repo has the EAI delivery folders."
 title: "EAI Workspace Check"
 category: control

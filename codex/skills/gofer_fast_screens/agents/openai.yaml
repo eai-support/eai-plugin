@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Fast screens"
+  short_description: "Build the first screens of an app on the EAI app template in minutes, with sample data, before specification or sign-in."
 policy:
   allow_implicit_invocation: false

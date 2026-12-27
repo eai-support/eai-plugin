@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Data visualization"
+  short_description: "Builds an accessible chart as code or a portable spec with correct encoding and labels."
 policy:
   allow_implicit_invocation: false

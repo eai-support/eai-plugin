@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Interview synthesis"
+  short_description: "Codes interview, expert-call or focus-group notes into themes with counts and quotes."
 policy:
   allow_implicit_invocation: false

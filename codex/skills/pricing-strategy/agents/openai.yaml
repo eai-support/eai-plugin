@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Pricing strategy"
+  short_description: "Sets price metric, structure, level and discount rules from value, competitors and costs."
 policy:
   allow_implicit_invocation: false

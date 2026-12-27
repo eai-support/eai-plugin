@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Issue tree"
+  short_description: "Breaks a key question into a MECE logic tree of answerable sub-questions."
 policy:
   allow_implicit_invocation: false

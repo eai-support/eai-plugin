@@ -8,7 +8,7 @@ An issue describes the outcome needed:
 
 `Prevent [risk] for [user or system] by [needed capability]`
 
-Example from Issues2025 #3375: Prevent broken EAI app data links caused by inconsistent Object Type slugs.
+Example: Prevent broken EAI app data links caused by inconsistent Object Type slugs.
 
 A pull request describes the change delivered and the outcome it enables:
 

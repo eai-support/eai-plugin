@@ -1,0 +1,5 @@
+interface:
+  display_name: "EAI Memory"
+  short_description: "Recall, save, update, list, and forget private and shared workspace memories through the EAI connector."
+policy:
+  allow_implicit_invocation: false

@@ -30,6 +30,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { readJson, runCli } from "./cli.mjs";
+import { csvTable } from "./text.mjs";
 
 // The frame is the method's. The pattern reads the usual short names for each element.
 const frame = [
@@ -186,14 +187,13 @@ export function compute(input) {
   };
 }
 
-const csvCell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 export function table(result) {
   const rows = result.elements.map((row) => {
     if (row.status === "missing") return [row.element, "Missing", "Missing", "", "", ""];
     if (row.status === "out of scope") return [row.element, "Out of scope", `Out of scope: ${row.note}`, "", "", ""];
     return [row.element, row.current, row.target, row.gap, row.owner, row.principles.join(", ")];
   });
-  return `${[["Element", "Current", "Target", "Gap", "Owner", "Principles"], ...rows].map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
+  return csvTable([["Element", "Current", "Target", "Gap", "Owner", "Principles"], ...rows]);
 }
 
 // The seven elements under the model, with the units under Structure and the forums under Governance.

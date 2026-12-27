@@ -22,6 +22,7 @@
 // It prints the results as JSON. Exit code 1 means the input cannot be read. A "blocker" check means do not present the map.
 import { writeFileSync } from "node:fs";
 import { readJson, runCli } from "./cli.mjs";
+import { csvTable } from "./text.mjs";
 import { workbook } from "./xlsx.mjs";
 
 const words = { low: 1, medium: 3, high: 5 };
@@ -108,13 +109,12 @@ export function compute(input) {
   };
 }
 
-const csvCell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 // The engagement plan, in the order to act. Message, channel and frequency are for the author to fill in.
 export function engagementPlan(result) {
   const byName = new Map(result.grid.map((item) => [item.name, item]));
   const head = ["Stakeholder", "Approach", "Influence", "Interest", "Current stance", "Needed stance", "Gap", "Concerns", "Action", "Owner", "Message", "Channel", "Frequency"];
   const rows = result.plan.map((name) => byName.get(name)).map((item) => [item.name, item.approach, item.influence, item.interest, item.stance, item.neededStance, item.gap, item.concerns, item.action, item.owner, "", "", ""]);
-  return `${[head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
+  return csvTable([head, ...rows]);
 }
 
 export function toWorkbook(result) {

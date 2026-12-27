@@ -1,6 +1,6 @@
 {
   "name": "enterprise-ai",
-  "description": "The Enterprise AI plugin for Claude.",
+  "description": "Enterprise AI consulting methods and app delivery for use across AI services.",
   "owner": {
     "name": "Enterprise AI",
     "url": "https://enterpriseaigroup.com"
@@ -9,7 +9,7 @@
     {
       "name": "eai",
       "source": "./plugin",
-      "description": "Enterprise AI consulting methods, the EAI delivery stages, and the EAI workspace connector."
+      "description": "Enterprise AI consulting methods, the EAI delivery stages, and the EAI workspace connector for use across AI services."
     }
   ]
 }

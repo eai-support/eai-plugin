@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Gofer documentation"
+  short_description: "Write or update customer-facing delivery documentation and generate its PublicAPI-capped lineage diagram."
 policy:
   allow_implicit_invocation: false

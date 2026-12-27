@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Mece check"
+  short_description: "Audits any list, tree, segmentation or framework for overlaps, gaps and mixed logic."
 policy:
   allow_implicit_invocation: false

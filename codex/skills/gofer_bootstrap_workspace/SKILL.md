@@ -1,5 +1,5 @@
 ---
-name: gofer:bootstrap-workspace
+name: gofer-bootstrap-workspace
 description: "Create the EAI delivery folders in this repo after a yes."
 title: "EAI Workspace Bootstrap"
 category: control

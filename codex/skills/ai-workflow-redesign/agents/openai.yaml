@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai workflow redesign"
+  short_description: "Redesigns one process around AI: task owners, human checks, handoffs and exceptions."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Eai first run"
+  short_description: "Prepare a new machine or repo for the first EAI Gofer app build."
 policy:
   allow_implicit_invocation: false

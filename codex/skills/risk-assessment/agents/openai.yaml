@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Risk assessment"
+  short_description: "Builds a risk register for an approved plan: likelihood, impact, mitigation, owner and trigger."
 policy:
   allow_implicit_invocation: false

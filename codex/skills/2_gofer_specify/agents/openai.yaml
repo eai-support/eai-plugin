@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Specify"
+  short_description: "Generate a feature specification from research findings and any supporting review context."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Customer journey map"
+  short_description: "Maps a customer journey and service blueprint: stages, touchpoints, pain points, moments that matter and back-office ca…"
 policy:
   allow_implicit_invocation: false

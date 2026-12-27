@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Growth strategy"
+  short_description: "Maps and ranks combinable growth avenues: markets, products, and build, partner or buy."
 policy:
   allow_implicit_invocation: false

@@ -5,7 +5,7 @@ description: "Writes and shows the specification, design and task documents for 
 
 # App spec
 
-App delivery runs in Codex, Claude Code and Cowork. In chat, say so and offer the consulting methods instead.
+App delivery runs in Codex. In chat, say so and offer the consulting methods instead.
 
 1. To show documents that exist, look in `.specify/specs/` in the repository and open `gofer_spec_summary` when it is listed below. Show what is there and say what is missing. Do not write a new document when the person only asked to see one.
 2. When the repository has no EAI delivery yet, open `0_gofer_start` first. It checks that the repository is ready and routes to the right stage.

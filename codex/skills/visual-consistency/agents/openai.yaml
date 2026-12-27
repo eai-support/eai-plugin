@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Visual consistency"
+  short_description: "Audits a deck for consistent fonts, colors, chart styles, alignment, terms and number formats."
 policy:
   allow_implicit_invocation: false

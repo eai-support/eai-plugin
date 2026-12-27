@@ -27,15 +27,15 @@
 // Exit code 1 means the input cannot be read. A "blocker" finding means do not start the analysis on this framing.
 import { writeFileSync } from "node:fs";
 import { readJson, runCli } from "./cli.mjs";
+import { csvTable, isEmpty, stopWordsWith } from "./text.mjs";
 
-const empty = (value) => value === null || value === undefined || /^(|tbc|tbd|\?+|n\/a|none|-+)$/i.test(String(value).trim());
 const month = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
 const timeWords = new RegExp(`\\b(?:(?:\\d{1,2} )?(?:${month})(?: \\d{4})?|\\d{4}-\\d{2}-\\d{2}|(?:19|20)\\d{2}|fy ?\\d{2,4}|q[1-4](?: \\d{4})?|h[12](?: \\d{4})?|(?:within|in|over|for) (?:the next )?(?:\\d+|one|two|three|four|five|six|twelve|eighteen) (?:days?|weeks?|months?|quarters?|years?)|(?:this|next) (?:month|quarter|year|financial year)|year end)\\b`, "gi");
 const hasTime = (value) => new RegExp(timeWords.source, "i").test(value);
 const solutionVerbs = "implement|deploy|roll out|rollout|install|adopt|introduce|launch|migrate to|move to|switch to|set up|procure|buy|build";
 const hiddenSolution = new RegExp(`^(?:how|when|where)\\b.{0,40}?\\b(${solutionVerbs})\\b|^(?:what|which)\\b.{0,60}?\\b(?:best|right|fastest|quickest) (?:way|approach|plan|vendor|tool|platform|system) to (${solutionVerbs})\\b`, "i");
 const vagueWords = new Set("performance things thing situation business company results result improve improvement better best fix sort address issue issues problem problems challenge challenges optimise optimisation strategy future growth success".split(" "));
-const stopWords = new Set("a an and are as at be by can could did do does for from has have how in is it its of on or our should so than that the their them these they this to was we were what when where which who why will with without would us much many more less".split(" "));
+const stopWords = stopWordsWith("can could its less many more much should than us without");
 const groupWords = /\b(team|teams|committee|board|leadership|management|department|group|everyone|exco|executives?|stakeholders)\b/i;
 
 export const cannotJudge = [
@@ -45,21 +45,21 @@ export const cannotJudge = [
 ];
 
 const toList = (value, name) => {
-  if (empty(value)) return [];
-  if (Array.isArray(value)) return value.filter((item) => !empty(item)).map((item) => (typeof item === "string" ? item.trim() : item));
+  if (isEmpty(value)) return [];
+  if (Array.isArray(value)) return value.filter((item) => !isEmpty(item)).map((item) => (typeof item === "string" ? item.trim() : item));
   if (typeof value === "string") return [value.trim()];
   throw new Error(`"${name}" must be a list, such as ["First item", "Second item"].`);
 };
 
 export function compute(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error('The input must be a JSON object with a "keyQuestion".');
-  if (empty(input.keyQuestion) || typeof input.keyQuestion !== "string") throw new Error('Give "keyQuestion": the one question this work must answer.');
-  const text = (value) => (empty(value) ? "" : String(value).trim());
+  if (isEmpty(input.keyQuestion) || typeof input.keyQuestion !== "string") throw new Error('Give "keyQuestion": the one question this work must answer.');
+  const text = (value) => (isEmpty(value) ? "" : String(value).trim());
   const question = input.keyQuestion.trim();
   const lists = Object.fromEntries(["inScope", "outOfScope", "constraints", "stakeholders", "openQuestions"].map((name) => [name, toList(input[name], name).map(String)]));
   const criteria = toList(input.successCriteria, "successCriteria").map((item, index) => {
     if (typeof item === "string") return { measure: item, target: "", by: "" };
-    if (!item || typeof item !== "object" || empty(item.measure)) throw new Error(`Success criterion ${index + 1} has no measure. Give { "measure": ..., "target": ..., "by": ... }.`);
+    if (!item || typeof item !== "object" || isEmpty(item.measure)) throw new Error(`Success criterion ${index + 1} has no measure. Give { "measure": ..., "target": ..., "by": ... }.`);
     return { measure: text(item.measure), target: text(item.target), by: text(item.by) };
   });
 
@@ -127,8 +127,7 @@ export function compute(input) {
   };
 }
 
-const csvCell = (value) => `"${String(value).replace(/"/g, '""')}"`;
-export const worksheetTable = (result) => `${[["Field", "Content"], ...result.worksheet.map((row) => [row.field, row.content || "[Not given]"])].map((line) => line.map(csvCell).join(",")).join("\n")}\n`;
+export const worksheetTable = (result) => csvTable([["Field", "Content"], ...result.worksheet.map((row) => [row.field, row.content || "[Not given]"])]);
 
 runCli(import.meta.url, "node scripts/problem-framing.mjs <framing.json> [--out <framing.csv>]", (text, out) => {
   if (out && !out.toLowerCase().endsWith(".csv")) throw new Error("Give --out a file name that ends with .csv. The worksheet is a CSV table.");

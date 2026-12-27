@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Customer segmentation"
+  short_description: "Defines needs- or behavior-based customer segments with size, value and priority."
 policy:
   allow_implicit_invocation: false

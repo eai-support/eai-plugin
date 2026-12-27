@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Side"
+  short_description: "Open a side conversation in the active CLI without disturbing the main pipeline state; resumable."
 policy:
   allow_implicit_invocation: false

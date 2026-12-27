@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Plan"
+  short_description: "Toggle plan mode in the active CLI session for the next user prompt; non-pipeline control command."
 policy:
   allow_implicit_invocation: false

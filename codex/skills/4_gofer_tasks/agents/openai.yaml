@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Tasks"
+  short_description: "Break down the implementation plan into dependency-ordered, parallelisable tasks."
 policy:
   allow_implicit_invocation: false

@@ -19,18 +19,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { runCli } from "./cli.mjs";
+import { parseOutline } from "./outline.mjs";
+import { csvTable, overlap, sharedWords, stem, tokens, wordSet } from "./text.mjs";
 
-const stopWords = new Set("a an and are as at be by did do does for from has have how in is it of on or our so that the their them these they this to was we were what when where which who why will with would".split(" "));
-const stem = (word) => (word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word);
-const tokens = (text) => text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-const words = (text) => new Set(tokens(text).filter((word) => word.length > 2 && !stopWords.has(word)).map(stem));
-function shared(a, b) {
-  const first = words(a);
-  const second = words(b);
-  let count = 0;
-  for (const word of first) if (second.has(word)) count += 1;
-  return { count, least: Math.min(first.size, second.size), most: Math.max(first.size, second.size) };
-}
+const words = (text) => wordSet(text, { stems: true });
 const otherBranch = /^(other|others|miscellaneous|misc|general|various|sundry|everything else|all other|the rest|remaining|anything else)\b|\bother (factors|items|causes|reasons|costs|issues|things|areas|segments|customers|products)\b/i;
 
 export const cannotJudge = [
@@ -39,23 +31,11 @@ export const cannotJudge = [
   "Whether the split is the right one for the decision.",
 ];
 
-export function parse(text) {
-  const lines = text.split(/\r?\n/).map((line) => line.replace(/^[\s>*-]+/, "").trim()).filter(Boolean);
-  let root = null;
-  const nodes = [];
-  for (const line of lines) {
-    const top = line.match(/^(?:parent|key question|governing thought|root)\s*:\s*(.+)$/i);
-    if (top) {
-      root = top[1].trim();
-      continue;
-    }
-    const node = line.match(/^(\d+(?:\.\d+)*)[.)]?\s+(.+)$/);
-    if (node) nodes.push({ id: node[1], text: node[2].trim() });
-  }
-  if (!root) throw new Error('The structure needs a first line that starts with "Parent:". It names what the items must cover.');
-  if (!nodes.length) throw new Error("The structure has no numbered items, such as: 1.1 Store staff pay");
-  return { root, nodes };
-}
+export const parse = (text) => parseOutline(text, {
+  labels: ["parent", "key question", "governing thought", "root"],
+  noRoot: 'The structure needs a first line that starts with "Parent:". It names what the items must cover.',
+  noNodes: "The structure has no numbered items, such as: 1.1 Store staff pay",
+});
 
 // The items whose key differs from the key most of the group shares. Empty when the group has no shared key or all share it.
 function oddOnes(list, keyOf) {
@@ -91,8 +71,9 @@ export function check({ root, nodes }) {
     if (list.length === 1) add("major", label, "gap", `It has one branch, ${list[0].id}. One branch cannot split its parent.`, "Add the branches that are missing, or remove the level.");
     if (list.length > 7) add("minor", label, "level", `It has ${list.length} branches. With more than 7, the pair tests are hard to do.`, "Group the branches under 2 to 5 headings of one kind.");
     for (const node of list) {
-      const repeat = shared(node.text, textOf(parent));
-      if (repeat.count >= 2 && repeat.count / repeat.most >= 0.75) add("major", node.id, "overlap", `It repeats its parent in nearly the same words: "${node.text}".`, "Say what part of the parent this item holds, or remove it.");
+      const own = words(node.text);
+      const above = words(textOf(parent));
+      if (sharedWords(own, above).length >= 2 && overlap(own, above, "larger") >= 0.75) add("major", node.id, "overlap", `It repeats its parent in nearly the same words: "${node.text}".`, "Say what part of the parent this item holds, or remove it.");
       if (otherBranch.test(node.text)) add("major", node.id, "gap", `"${node.text}" is a branch for what is left over. It hides what the split does not cover.`, "List what sits in it. Give each large member its own branch, or change the split.");
       if (/\b(and|or)\b|&|\//i.test(node.text.replace(/\b(between|both)\b.*?\band\b/gi, ""))) add("minor", node.id, "level", `"${node.text}" joins two things.`, "Check that it is one item. If it is two, split it.");
     }
@@ -107,8 +88,7 @@ export function check({ root, nodes }) {
   for (let i = 0; i < all.length; i += 1) {
     for (let j = i + 1; j < all.length; j += 1) {
       if (related(all[i].id, all[j].id)) continue;
-      const pair = shared(all[i].text, all[j].text);
-      if (!pair.least || pair.count / pair.least < 0.7) continue;
+      if (overlap(words(all[i].text), words(all[j].text)) < 0.7) continue;
       const siblings = parentOf(all[i].id) === parentOf(all[j].id);
       add("major", `${all[i].id} and ${all[j].id}`, "overlap", `"${all[i].text}" and "${all[j].text}" use nearly the same words${siblings ? "" : ", under two branches"}.`, siblings ? "Merge them, or reword each so that no member can sit in both." : "Keep the item under one branch. If it fits both, the level above mixes two splits.");
     }
@@ -129,8 +109,7 @@ export function check({ root, nodes }) {
   };
 }
 
-const csvCell = (text) => `"${String(text).replace(/"/g, '""')}"`;
-export const findingsTable = (result) => `${[["Item", "Issue", "Level", "Evidence", "Fix"], ...result.findings.map((f) => [f.item, f.issue, f.level, f.evidence, f.fix]), ...result.cannotJudge.map((line) => ["all", "not judged by the script", "", line, ""])].map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
+export const findingsTable = (result) => csvTable([["Item", "Issue", "Level", "Evidence", "Fix"], ...result.findings.map((f) => [f.item, f.issue, f.level, f.evidence, f.fix]), ...result.cannotJudge.map((line) => ["all", "not judged by the script", "", line, ""])]);
 
 const quote = (text) => `"${text.replace(/"/g, "'")}"`;
 export function mermaid(result) {

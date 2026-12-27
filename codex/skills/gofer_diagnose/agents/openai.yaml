@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Diagnose"
+  short_description: "Run a reproduce-minimize-instrument-fix loop for bugs and failing tests."
 policy:
   allow_implicit_invocation: false

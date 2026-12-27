@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Raci builder"
+  short_description: "Builds a RACI matrix of activities or decisions by role, one Accountable per row."
 policy:
   allow_implicit_invocation: false

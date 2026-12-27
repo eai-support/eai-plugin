@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Process mapping"
+  short_description: "Maps one process end to end, finds waste and root causes, and designs the future state."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Cloud"
+  short_description: "Deploy and configure the Gofer cloud integration for remote pipeline execution."
 policy:
   allow_implicit_invocation: false

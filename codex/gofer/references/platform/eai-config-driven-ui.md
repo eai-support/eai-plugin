@@ -17,8 +17,11 @@ an app based on `https://github.com/eai-support/eai-app-template`.
 
 ## Construction Rules
 
-1. Keep workspace-specific values in config: branding, feature flags, API
-   endpoints, storage keys, store slices, and layout slots.
+1. Keep workspace-specific values in config: feature flags, API
+   endpoints, storage keys, store slices, and layout slots. Tenant colours
+   and the workspace logo come from the tenant app branding contract, not
+   from a `branding` slot in `src/eai.config/default.ts`. See
+   `eai-tenant-app-branding.md`.
 2. Register renderable components before referencing them from config.
 3. Reference components by their registered string name.
 4. Use `storeBindings` to map global store paths into component props.

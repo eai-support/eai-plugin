@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Insight synthesis"
+  short_description: "Combines findings across workstreams into ranked so-what insights and one answer."
 policy:
   allow_implicit_invocation: false

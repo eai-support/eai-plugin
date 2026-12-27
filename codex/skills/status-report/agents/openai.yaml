@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Status report"
+  short_description: "Writes a programme status report: RAG ratings, milestones, issues, actions and decisions needed."
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Change plan"
+  short_description: "Plans the people side of change: impact, readiness, communications, training and adoption metrics."
 policy:
   allow_implicit_invocation: false

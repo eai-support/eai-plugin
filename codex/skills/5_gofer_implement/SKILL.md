@@ -16,6 +16,8 @@ surfaces:
 aliases: [gofer:implement]
 ---
 
+> This file starts EAI agents. This app has no EAI agents, so open `${EAI_PLUGIN_ROOT}/skills/eai-specialists/SKILL.md` first. It says how to do the work of each `subagent_type`.
+
 > `${EAI_PLUGIN_ROOT}` is the folder two levels above this file: the one that holds `skills/` and `gofer/`. Codex does not fill in that name. Write the folder in full when you open a file or run a command.
 ---
 description: Execute tasks from tasks.md to implement the feature
@@ -200,6 +202,7 @@ For EAI app delivery, every UI preview must use the repo runner when it exists.
    - `node ${EAI_PLUGIN_ROOT}/gofer/scripts/node/gofer-ui-preview.mjs --feature-dir {FEATURE_DIR} --command "run.bat dev 3001" --open auto --screenshot --change "<change summary>"`
 8. If the runner is missing in an EAI app template repo, refresh the template before preview work continues.
 9. Check the exact preview page and the current implemented user journey after each change. A running process, open browser, screenshot alone, error page or dry run is not proof that it works. Say ready to view only after those checks pass. Otherwise explain what is unchecked or failing; do not claim readiness. Record fresh browser and test evidence. Local MVP checks cover only implemented behaviour; do not add future auth or deployment gates. Keep showing clearly labelled drafts without adding approval stops.
+10. After every UI-facing change, run `node ${EAI_PLUGIN_ROOT}/gofer/scripts/node/eai-ui-deslop-check.mjs --root <app-folder>`. Follow `${EAI_PLUGIN_ROOT}/gofer/references/platform/eai-ui-deslop.md`. Fix every finding and run the check again. Do not report UI work complete while it fails.
 <!-- gofer:app-preview-runner:end -->
 
 ## User Input
@@ -1007,6 +1010,20 @@ separation from `tasks.md`:
 - For application delivery, use the EAI App Template already installed in the
   workspace as the default UI lego-block source. Any create-new UI concept must
   be justified in the plan and show-and-tell artifacts.
+- For application delivery, style screens with semantic theme classes such as
+  `bg-background`, `text-foreground`, `bg-primary`, and
+  `text-primary-foreground`. Do not hardcode a hex colour or a custom logo.
+  Follow `${EAI_PLUGIN_ROOT}/gofer/references/platform/eai-tenant-app-branding.md` and
+  `${EAI_PLUGIN_ROOT}/gofer/references/platform/eai-ui-deslop.md`. Keep the template font.
+  Use sentence case, left-aligned body, and real sample data. Do not use a
+  purple gradient, three equal cards, nested cards, emoji, sparkle icons, or
+  filler verbs.
+  If the person asks to add a workspace logo, tell them to upload it in
+  Workspace settings, on Workspace Overview, under Branding. If EAI is not
+  connected, keep the stock theme and continue local screen work.
+  After the screens exist, run
+  `node ${EAI_PLUGIN_ROOT}/gofer/scripts/node/eai-ui-deslop-check.mjs --root <app-folder>`.
+  Fix every finding before you report the UI task complete.
 - For application delivery, implement on EAI Platform first, including the EAI
   app template, and Azure second: use the EAI scaffold, PublicAPI/object
   types/workflows/block catalog, ResourceAPI/`eai resources schema`, workspace/app
@@ -1132,8 +1149,11 @@ separation from `tasks.md`:
   node ${EAI_PLUGIN_ROOT}/gofer/scripts/node/gofer-ui-preview.mjs --feature-dir {FEATURE_DIR} --command "./run.sh dev 3001" --require-scenarios --open auto --screenshot --change "<change summary>"
   ```
   Use `run.bat dev 3001` on Windows. Use `--url <preview-url>` only when a
-  server is already running. Report the opened URL and screenshot path to the
-  user quickly. Append the run, self-review, and any known visual risks to
+  server is already running. Then run
+  `node ${EAI_PLUGIN_ROOT}/gofer/scripts/node/eai-ui-deslop-check.mjs --root <app-folder>`.
+  Fix every de-slop finding before you report the task complete. Report the
+  opened URL, screenshot path, and de-slop check result to the user quickly.
+  Append the run, self-review, de-slop result, and any known visual risks to
   `{FEATURE_DIR}/ui-review-log.md`. Also update
   `{FEATURE_DIR}/build-map.md` with the affected map area, plain-language
   status, business impact, and next step.

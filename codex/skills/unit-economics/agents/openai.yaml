@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Unit economics"
+  short_description: "Calculates per-unit economics: contribution margin, CAC, LTV, CAC payback and breakeven."
 policy:
   allow_implicit_invocation: false

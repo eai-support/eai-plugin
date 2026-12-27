@@ -1,2 +1,5 @@
+interface:
+  display_name: "EAI Ai disruption assessment"
+  short_description: "Assesses how AI could replace, reshape or improve an industry's profit pools and a firm's defenses."
 policy:
   allow_implicit_invocation: false

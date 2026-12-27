@@ -854,7 +854,27 @@ status: complete
 
 ### Store in Memory
 
-Create Memory entries for key discovery findings:
+Before starting discovery, call `eai_memory_recall` with key words about the
+feature, product area, or team when the EAI memory tools are available so prior
+decisions and conventions are reused.
+
+When the EAI memory tools are available (and the user has agreed to keep
+lasting facts in EAI memory), call `eai_memory_save` for key lasting discovery
+findings. Use `scope: "private"` by default and `scope: "workspace"` only when
+the user asks to share with their workspace team (shared memories wait for
+confirmation on the Memory page of the EAI Admin Portal). Never save tokens,
+secrets, or workspace IDs.
+
+- Problem (`kind: "fact"`, `tags: ["discovery", "problem", "feature-{id}"]`):
+  `Problem for {feature}: [pain point]. Impact: [who affected].`
+- Primary users (`kind: "fact"`, `tags: ["discovery", "users", "feature-{id}"]`):
+  `Primary users for {feature}: [persona]. Technical level: [level]. Key needs: [needs].`
+- Value and metric (`kind: "decision"`, `tags: ["discovery", "value", "feature-{id}"]`):
+  `Primary value for {feature}: [benefit]. Success metric: [metric] target [goal].`
+
+If the EAI memory tools are not connected, record the same discovery summary in
+the feature's local `.specify/specs/{feature}/discovery.md` and
+`context-bundle.md` artifacts:
 
 ```
 Category: 'discovery'
@@ -1238,6 +1258,13 @@ sequenceDiagram
 ````
 
 ### Store Journey in Memory
+
+When the EAI memory tools are available (and the user has agreed to keep
+lasting facts in EAI memory), call `eai_memory_save` (or `eai_memory_update` if
+a prior journey memory exists from `eai_memory_recall`) with `kind: "decision"`,
+`scope: "private"` by default (`scope: "workspace"` only when asked), and
+`tags: ["journey", "confirmed", "feature-{id}"]`. Otherwise keep the summary in
+`journeys/base-journey.md`:
 
 ```
 Category: 'journey' Tags: ['#journey', '#feature-{id}', '#confirmed'] Content:

@@ -23,8 +23,8 @@
 // It prints the results as JSON. Exit code 1 means the input cannot be read. A "blocker" finding means do not present the map.
 import { writeFileSync } from "node:fs";
 import { readJson, runCli } from "./cli.mjs";
+import { csvTable, isEmpty } from "./text.mjs";
 
-const empty = (value) => value === null || value === undefined || /^(|tbc|tbd|\?+|n\/a|none|-+)$/i.test(String(value).trim());
 const priorities = ["High", "Medium", "Low"];
 const questionStart = /^(is|are|was|were|do|does|did|has|have|can|could|should|would|will|what|why|how|which|who|where|when|whether)\b/i;
 const cannotBeFalse = /\b(may|might|could|possibly|perhaps|potentially|plays? a role|played a role|a factor|factors|is important|are important|is key|matters?|is an issue|are an issue|to some extent|in part|partly|contribut\w+|needs? to be|should be)\b/i;
@@ -39,12 +39,12 @@ export const cannotJudge = [
 
 export function compute(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error('The input must be a JSON object with "keyQuestion" and a "leaves" list.');
-  if (empty(input.keyQuestion)) throw new Error('Give "keyQuestion": the question at the top of the issue tree.');
+  if (isEmpty(input.keyQuestion)) throw new Error('Give "keyQuestion": the question at the top of the issue tree.');
   if (!Array.isArray(input.leaves) || !input.leaves.length) throw new Error('Give "leaves": a list with one entry for each leaf of the issue tree.');
   const seen = new Set();
-  const text = (value) => (empty(value) ? "" : String(value).trim());
+  const text = (value) => (isEmpty(value) ? "" : String(value).trim());
   const rows = input.leaves.map((leaf, index) => {
-    if (!leaf || typeof leaf !== "object" || empty(leaf.id)) throw new Error(`Leaf ${index + 1} has no id. Give each leaf its number from the issue tree, such as "2.1".`);
+    if (!leaf || typeof leaf !== "object" || isEmpty(leaf.id)) throw new Error(`Leaf ${index + 1} has no id. Give each leaf its number from the issue tree, such as "2.1".`);
     const id = String(leaf.id).trim();
     if (seen.has(id)) throw new Error(`Two leaves have the id "${id}". Give one row for each leaf.`);
     seen.add(id);
@@ -104,8 +104,7 @@ export function compute(input) {
   };
 }
 
-const csvCell = (value) => `"${String(value).replace(/"/g, '""')}"`;
-export const workplanTable = (result) => `${[["#", "Leaf", "Hypothesis", "Disproved if", "Analysis", "Data source", "Priority", "Owner", "Due"], ...result.workplan.map((row) => [row.order, row.id, row.hypothesis, row.disprovedIf, row.analysis, row.dataSource, row.priority, row.owner, row.due])].map((line) => line.map(csvCell).join(",")).join("\n")}\n`;
+export const workplanTable = (result) => csvTable([["#", "Leaf", "Hypothesis", "Disproved if", "Analysis", "Data source", "Priority", "Owner", "Due"], ...result.workplan.map((row) => [row.order, row.id, row.hypothesis, row.disprovedIf, row.analysis, row.dataSource, row.priority, row.owner, row.due])]);
 
 runCli(import.meta.url, "node scripts/hypothesis-map.mjs <map.json> [--out <workplan.csv>]", (text, out) => {
   if (out && !out.toLowerCase().endsWith(".csv")) throw new Error("Give --out a file name that ends with .csv. The workplan is a CSV table.");
